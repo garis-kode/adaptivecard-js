@@ -35,8 +35,8 @@ jobs:
         id: version
         run: |
           RAW_VERSION="${INPUT_VERSION#v}"
-          if [[ ! "$RAW_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Invalid semantic version: $RAW_VERSION"
+          if [[ ! "$RAW_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Invalid version format"
             exit 1
           fi
           echo "version=$RAW_VERSION" >> "$GITHUB_OUTPUT"
@@ -75,7 +75,6 @@ jobs:
               pkg.version = process.env.TARGET_VERSION;
               await Bun.write('package.json', JSON.stringify(pkg, null, 2) + '\n');
             "
-            bun run fmt
           fi
         env:
           TARGET_VERSION: ${{ steps.version.outputs.version }}
